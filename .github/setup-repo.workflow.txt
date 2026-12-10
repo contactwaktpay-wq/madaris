@@ -1,0 +1,43 @@
+# Copiez ce fichier dans .github/workflows/setup-repo.yml (éditeur web GitHub :
+# Add file → Create new file, collez ce contenu, committez). Une GitHub Action
+# étendra alors l'amorce en arborescence complète — une seule fois, avec
+# vérification SHA-256 du bundle et de la vidéo.
+name: Setup repository
+
+# One-time setup: expands the bootstrap clone into the full source tree (the
+# bundle is downloaded from the public demo deployment, SHA-256 verified) and
+# adds the silent demo video to assets-b64/. Afterwards it is a no-op, so it
+# stays harmless on future pushes.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Expand source and add demo video
+        run: |
+          set -euo pipefail
+          if [ -d src ]; then
+            echo "Repository already set up — nothing to do."
+            exit 0
+          fi
+          node scripts/fetch-source.mjs
+          mkdir -p public/guide
+          curl -fsSL --retry 3 --retry-delay 5 -o public/guide/madaris-demo.mp4 "https://madaris-demo-ji71.zai-ai.site/guide/madaris-demo.mp4"
+          echo "f3ed52f56b842132c9746009fabd439497886286f4903073eb64ceb3e047bac4  public/guide/madaris-demo.mp4" | sha256sum -c -
+          node scripts/encode-binaries.mjs public/guide/madaris-demo.mp4
+          git config user.name "madaris-setup"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Add full source tree and the silent demo video" || echo "nothing to commit"
+          git push
