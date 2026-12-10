@@ -1,0 +1,38 @@
+# dependencies
+node_modules/
+
+# next.js
+.next/
+out/
+
+# production binaries (recreated by `npm run restore:binaries` from assets-b64/)
+public/icons/*.png
+public/guide/*.mp4
+public/guide/*.jpg
+public/setup/
+src/fonts/*.ttf
+src/app/favicon.ico
+
+# runtime data
+public/uploads/
+prisma/*.db
+prisma/*.db-journal
+prisma/*.db-wal
+prisma/*.db-shm
+
+# staging
+.zcode-site/
+
+# env & secrets
+.env
+.env.*
+!.env.example
+
+# misc
+*.log
+.DS_Store
+tool-results/
+cache/
+
+# staging metadata
+.zcode-site.json
