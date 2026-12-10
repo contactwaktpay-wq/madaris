@@ -132,9 +132,21 @@ src/lib/                      db, auth, tenant (isolation), i18n (ar/fr/tr/en), 
 public/sw.js                  Service worker (app-shell, jamais les API)
 ```
 
-> Le dépôt est **100 % texte** : la vidéo de démonstration et les icônes PWA vivent
-> dans `assets-b64/` (morceaux base64 vérifiés par somme de contrôle) et sont
-> restaurées automatiquement après `npm install` — un clone frais est immédiatement
-> fonctionnel, sur n'importe quelle plateforme.
+> **Amorce auto-installante.** Le dépôt est **100 % texte** : au premier
+> `npm install`, `scripts/fetch-source.mjs` télécharge l'arborescence complète
+> (bundle vérifié par SHA-256), les icônes PWA sont restaurées depuis `assets-b64/`
+> et la vidéo de démonstration est récupérée avec vérification SHA-256 — un clone
+> frais est immédiatement fonctionnel, sans aucun binaire dans l'historique git.
+> Le script ne fait rien quand la source est déjà présente.
+
+## Afficher la source complète sur GitHub (optionnel)
+
+Le dépôt initial est une amorce ; la source complète s'installe au premier
+`npm install`. Pour la rendre directement visible dans le dépôt, créez via
+l'éditeur web (*Add file → Create new file*) le fichier
+`.github/workflows/setup-repo.yml` avec le contenu de
+[`.github/setup-repo.workflow.txt`](.github/setup-repo.workflow.txt) : une
+GitHub Action extraira la source et la commettera une seule fois (vérifications
+SHA-256 à l'appui), puis ne fera plus rien.
 
 © 2026 Madaris. Tous droits réservés.
